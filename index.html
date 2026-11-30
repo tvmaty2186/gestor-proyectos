@@ -13283,6 +13283,10 @@ async function chAbrirUltimo(){
     if(/Abrir mail en Outlook/.test(t))b.textContent='Abrir el mail';
     else if(/\(Outlook\)/.test(t))b.textContent=t.replace(/\s*\(Outlook\)/,'');});};
   let pgRaf=0;new MutationObserver(()=>{if(!pgRaf)pgRaf=requestAnimationFrame(()=>{pgRaf=0;limpiarTextos();});}).observe(document.body,{childList:true,subtree:true});
+
+  /* sin botón ☰ en computadora; tampoco se puede ocultar el panel (no habría cómo volver a mostrarlo) */
+  const stM=document.createElement('style');stM.textContent='@media (min-width:781px){#top [data-act=menu],.side [data-sb=oculto]{display:none!important}}';document.head.appendChild(stM);
+  if(window.innerWidth>780&&document.body.classList.contains('sb-oculto')){const f=document.querySelector('[data-sb=full]');if(f)f.click();}
   setTimeout(()=>{try{renderAll();}catch(e){}},0);
 })();
 </script>
